@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nice Hills Resort — Reservation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="nav-placeholder"></div>
+
+  <!-- ── HERO ── -->
+  <div class="res-hero">
+    <div class="res-hero-bg"></div>
+    <div class="res-hero-content">
+      <span class="section-eyebrow anim-up">Plan Your Visit</span>
+      <h1 class="anim-up-1" style="font-size:clamp(2rem,4vw,3rem); color:var(--white);">Reservations</h1>
+    </div>
+  </div>
+
+  <!-- ── MAIN ── -->
+  <div class="res-main">
+
+    <!-- LEFT: Form or lock gate -->
+    <div>
+      <!-- Shown when NOT logged in -->
+      <div class="lock-gate visible" id="lock-gate">
+        <span class="lock-icon-big">🔒</span>
+        <h3>Sign In to Book</h3>
+        <p>You need an account to make a reservation at Nice Hills Resort. Sign in to your existing account or create a new one — it's quick and free.</p>
+        <div class="lock-gate-btns">
+          <a href="login.html?redirect=reservation.html" class="btn-primary">Sign In</a>
+          <a href="register.html?redirect=reservation.html" class="btn-outline">Create Account</a>
+        </div>
+      </div>
+
+      <!-- Shown when logged in -->
+      <div class="form-wrapper" id="form-wrapper">
+        <div class="res-form">
+          <div class="res-form-header">
+            <span>📋</span>
+            <h3>Booking Details</h3>
+            <span class="user-badge" id="user-badge"></span>
+          </div>
+
+          <div id="form-body">
+            <div class="res-form-body">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label>Full Name</label>
+                  <input type="text" class="form-input" id="res-name" placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                  <label>Contact Number</label>
+                  <input type="tel" class="form-input" id="res-contact" placeholder="09XXXXXXXXX">
+                </div>
+              </div>
+
+              <div class="form-row-2" style="margin-top:1rem;">
+                <div class="form-group">
+                  <label>Visit Date</label>
+                  <input type="date" class="form-input" id="res-date">
+                </div>
+                <div class="form-group">
+                  <label>Session</label>
+                  <select class="form-input" id="res-session">
+                    <option value="">Select session</option>
+                    <option value="morning">☀️ Morning</option>
+                    <option value="night">🌙 Night</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="section-divider-sm"></div>
+              <span class="sub-label">Number of Guests</span>
+
+              <div class="guests-row">
+                <div class="form-group">
+                  <label>Adults</label>
+                  <input type="number" class="form-input" id="res-adults" min="1" value="1">
+                </div>
+                <div class="form-group">
+                  <label>Kids</label>
+                  <input type="number" class="form-input" id="res-kids" min="0" value="0">
+                </div>
+                <div class="form-group">
+                  <label>Add-On</label>
+                  <select class="form-input" id="res-addon">
+                    <option value="0">None</option>
+                    <option value="300">Cottage ₱300</option>
+                    <option value="200">Table ₱200</option>
+                    <option value="150">Umbrella ₱150</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top:1rem;">
+                <label>Special Requests (Optional)</label>
+                <textarea class="form-input" id="res-notes" rows="3" placeholder="Any special requests or notes..." style="resize:vertical;"></textarea>
+              </div>
+
+              <div class="cost-preview">
+                <span class="cost-label">Estimated Total</span>
+                <span class="cost-amount" id="res-total">₱ 0</span>
+              </div>
+
+              <div id="res-error" class="alert alert-error" style="display:none;"></div>
+
+              <button class="res-submit" id="res-submit" onclick="submitReservation()">
+                Confirm Reservation
+              </button>
+            </div>
+          </div>
+
+          <!-- Success screen (hidden by default) -->
+          <div class="success-screen" id="success-screen">
+            <span class="success-icon">✅</span>
+            <h3>Reservation Confirmed!</h3>
+            <p>Thank you! Your reservation has been received. We look forward to welcoming you to Nice Hills Resort.</p>
+            <div class="booking-ref" id="booking-ref">REF # NHR-000000</div>
+            <p style="font-size:0.8rem; color:var(--text-dim);">Please present this reference number upon arrival.</p>
+            <br>
+            <a href="index.html" class="btn-outline" style="display:inline-block; margin-top:0.5rem;">Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Sidebar -->
+    <div class="res-sidebar">
+
+      <div class="sidebar-card anim-up">
+        <h4>Quick Rate Guide</h4>
+        <div class="sidebar-rate"><span class="s-name">Adult (Morning)</span><span class="s-price">₱ 50</span></div>
+        <div class="sidebar-rate"><span class="s-name">Kids (Morning)</span><span class="s-price">₱ 30</span></div>
+        <div class="sidebar-rate"><span class="s-name">Adult (Night)</span><span class="s-price">₱ 100</span></div>
+        <div class="sidebar-rate"><span class="s-name">Kids (Night)</span><span class="s-price">₱ 50</span></div>
+        <div class="sidebar-rate"><span class="s-name">Cottage</span><span class="s-price">₱ 300</span></div>
+        <div class="sidebar-rate"><span class="s-name">Table</span><span class="s-price">₱ 200</span></div>
+        <div class="sidebar-rate"><span class="s-name">Umbrella</span><span class="s-price">₱ 150</span></div>
+        <br>
+        <a href="rates.html" style="font-size:0.72rem; color:var(--accent-light); letter-spacing:0.1em;">View full rates page →</a>
+      </div>
+
+      <div class="sidebar-card anim-up-1">
+        <h4>Good to Know</h4>
+        <div class="sidebar-tip"><strong>Pay on arrival</strong> — Settlement is at the entrance. Bring your reservation reference number.</div>
+        <div class="sidebar-tip"><strong>Reservations</strong> — We hold spots for reserved guests. Walk-ins welcome based on availability.</div>
+        <div class="sidebar-tip"><strong>Group bookings</strong> — For large groups or events, please visit us on-site for arrangements.</div>
+        <div class="sidebar-tip"><strong>Location</strong> — Nice Hills, Davao Region, Philippines. Open daily.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <div class="nav-logo" style="font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:300; color:var(--white); margin-bottom:0.8rem;">
+        Nice <span style="color:var(--foam); font-style:italic;">Hills</span> Resort
+      </div>
+      <p>A tropical swimming resort open day and night, nestled in the hills of purok San Agustin baranggay calean Tacurong City</p>
+    </div>
+    <div class="footer-links">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="rates.html">Rates</a></li>
+        <li><a href="reservation.html">Reserve</a></li>
+        <li><a href="login.html">Sign In</a></li>
+        <li><a href="register.html">Register</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Visit Us</h4>
+      <p>📍 purok San Agustin baranggay calean Tacurong City</p>
+      <p>🇵🇭 Philippines</p>
+      <p style="margin-top:0.8rem;">🕐 Open Daily</p>
+      <p>Day &amp; Night Sessions</p>
+    </div>
+  </footer>
+  <div class="footer-bottom">© 2025 Nice Hills Resort · All rights reserved</div>
+
+  <script src="nav.js"></script>
+  <script src="auth.js"></script>
+  <script src="reservation.js"></script>
+</body>
+</html>

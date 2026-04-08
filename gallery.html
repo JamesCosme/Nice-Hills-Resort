@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nice Hills Resort — Gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="nav-placeholder"></div>
+
+  <!-- ── HERO ── -->
+  <div class="gallery-hero">
+    <div class="gallery-hero-bg"></div>
+    <div class="gallery-hero-content">
+      <span class="section-eyebrow anim-up">Visual Tour</span>
+      <h1 class="anim-up-1" style="font-size:clamp(2rem,4vw,3rem); color:var(--white);">Gallery</h1>
+    </div>
+  </div>
+
+  <!-- ── CONTROLS ── -->
+  <div class="gallery-controls">
+    <button class="filter-btn active" data-filter="all">All Photos</button>
+    <button class="filter-btn" data-filter="pools">Pools</button>
+    <button class="filter-btn" data-filter="grounds">Grounds</button>
+    <button class="filter-btn" data-filter="facilities">Facilities</button>
+  </div>
+
+  <!-- ── GRID ── -->
+  <div class="gallery-section">
+    <div class="gallery-grid" id="gallery-grid">
+
+      <div class="g-item wide" data-cat="pools" data-index="0">
+        <img src="pool-busy.jpg" alt="Resort main pool on a busy day">
+        <div class="g-item-overlay"><span class="g-item-label">Main Pool</span></div>
+      </div>
+
+      <div class="g-item" data-cat="grounds" data-index="1">
+        <img src="mural.jpg" alt="Colorful mural wall inside the resort">
+        <div class="g-item-overlay"><span class="g-item-label">Mural Art</span></div>
+      </div>
+
+      <div class="g-item" data-cat="pools" data-index="2">
+        <img src="pool-slide.jpg" alt="Pool area with water slide">
+        <div class="g-item-overlay"><span class="g-item-label">Pool &amp; Slide</span></div>
+      </div>
+
+      <div class="g-item" data-cat="pools" data-index="3">
+        <img src="pool-serene.jpg" alt="Serene pool view">
+        <div class="g-item-overlay"><span class="g-item-label">Serene Pool</span></div>
+      </div>
+
+      <div class="g-item wide" data-cat="grounds" data-index="4">
+        <img src="pool-garden.jpg" alt="Pool with garden area">
+        <div class="g-item-overlay"><span class="g-item-label">Garden View</span></div>
+      </div>
+
+      <div class="g-item" data-cat="pools" data-index="5">
+        <img src="pool-main.jpg" alt="Main swimming pool">
+        <div class="g-item-overlay"><span class="g-item-label">Swimming Pool</span></div>
+      </div>
+
+      <div class="g-item" data-cat="facilities" data-index="6">
+        <img src="function-hall.jpg" alt="Function hall and lounge area">
+        <div class="g-item-overlay"><span class="g-item-label">Function Hall</span></div>
+      </div>
+
+      <div class="g-item" data-cat="grounds" data-index="7">
+        <img src="welcome-sign.png" alt="Nice Hills Resort welcome sign">
+        <div class="g-item-overlay"><span class="g-item-label">Welcome Sign</span></div>
+      </div>
+
+      <div class="g-item" data-cat="facilities" data-index="8">
+        <img src="rates-sign.jpg" alt="Nice Hills Resort rates sign">
+        <div class="g-item-overlay"><span class="g-item-label">Rates Board</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── LIGHTBOX ── -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-prev" id="lb-prev">&#8592;</button>
+    <div class="lightbox-inner">
+      <button class="lb-close" id="lb-close">&#10005;</button>
+      <img id="lb-img" src="" alt="">
+      <p class="lb-caption" id="lb-caption"></p>
+    </div>
+    <button class="lb-next" id="lb-next">&#8594;</button>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <div class="nav-logo" style="font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:300; color:var(--white); margin-bottom:0.8rem;">
+        Nice <span style="color:var(--foam); font-style:italic;">Hills</span> Resort
+      </div>
+      <p>A tropical swimming resort open day and night, nestled in the hills of purok San Agustin baranggay calean Tacurong City</p>
+    </div>
+    <div class="footer-links">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="rates.html">Rates</a></li>
+        <li><a href="reservation.html">Reserve</a></li>
+        <li><a href="login.html">Sign In</a></li>
+        <li><a href="register.html">Register</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Visit Us</h4>
+      <p>📍 purok San Agustin baranggay calean Tacurong City</p>
+      <p>🇵🇭 Philippines</p>
+      <p style="margin-top:0.8rem;">🕐 Open Daily</p>
+      <p>Day &amp; Night Sessions</p>
+    </div>
+  </footer>
+  <div class="footer-bottom">© 2025 Nice Hills Resort · All rights reserved</div>
+
+  <script src="nav.js"></script>
+  <script src="auth.js"></script>
+  <script src="gallery.js"></script>
+</body>
+</html>

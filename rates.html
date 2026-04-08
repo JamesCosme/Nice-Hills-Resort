@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nice Hills Resort — Rates &amp; Pricing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="nav-placeholder"></div>
+
+  <!-- ── HERO ── -->
+  <div class="rates-hero">
+    <div class="rates-hero-bg"></div>
+    <div class="rates-hero-content">
+      <span class="section-eyebrow anim-up">Admission</span>
+      <h1 class="anim-up-1" style="font-size:clamp(2rem,4vw,3rem); color:var(--white);">Rates &amp; Pricing</h1>
+    </div>
+  </div>
+
+  <!-- ── INTRO ── -->
+  <div class="rates-intro">
+    <div class="rates-intro-side anim-up">
+      <span class="section-eyebrow">Pay First</span>
+      <h3>Before You Enter</h3>
+      <div class="section-divider"></div>
+      <p>All admission fees are collected at the entrance. We kindly ask all guests to settle payment before proceeding to the pool area. Walk-ins are always welcome.</p>
+      <br>
+      <a href="reservation.html" class="btn-primary" style="margin-top:0.5rem;">Book in Advance</a>
+    </div>
+    <div class="anim-up-1">
+      <p style="font-size:0.95rem; line-height:2; color:var(--text-muted);">
+        Nice Hills Resort offers two session types — morning and night — each with simple, affordable pricing for individuals, families, and groups. Upgrade your experience with a private cottage, table, or umbrella rental.
+      </p>
+    </div>
+  </div>
+
+  <!-- ── RATE CARDS ── -->
+  <div class="rates-cards-wrap">
+    <div class="rate-card anim-up">
+      <div class="rate-card-header">
+        <span class="rate-card-icon">☀️</span>
+        <div>
+          <h3>Morning Rate</h3>
+          <p>Daytime swimming session</p>
+        </div>
+      </div>
+      <div class="rate-list">
+        <div class="rate-row">
+          <div class="rate-row-left">
+            <span class="rate-row-name">Adult</span>
+            <span class="rate-row-note">Ages 18 and above</span>
+          </div>
+          <span class="rate-price"><sup>₱</sup>50</span>
+        </div>
+        <div class="rate-row">
+          <div class="rate-row-left">
+            <span class="rate-row-name">Kids</span>
+            <span class="rate-row-note">Under 18 years old</span>
+          </div>
+          <span class="rate-price"><sup>₱</sup>30</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rate-card anim-up-1">
+      <div class="rate-card-header">
+        <span class="rate-card-icon">🌙</span>
+        <div>
+          <h3>Night Rate</h3>
+          <p>Evening &amp; night swimming session</p>
+        </div>
+      </div>
+      <div class="rate-list">
+        <div class="rate-row">
+          <div class="rate-row-left">
+            <span class="rate-row-name">Adult</span>
+            <span class="rate-row-note">Ages 18 and above</span>
+          </div>
+          <span class="rate-price"><sup>₱</sup>100</span>
+        </div>
+        <div class="rate-row">
+          <div class="rate-row-left">
+            <span class="rate-row-name">Kids</span>
+            <span class="rate-row-note">Under 18 years old</span>
+          </div>
+          <span class="rate-price"><sup>₱</sup>50</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── EXTRAS ── -->
+  <div class="extras-section anim-up-2">
+    <span class="section-eyebrow">Add-Ons</span>
+    <h3>Facilities &amp; Rentals</h3>
+    <p style="margin-bottom:1.5rem; font-size:0.85rem;">Same price for both morning and night sessions.</p>
+    <div class="extras-grid">
+      <div class="extra-item">
+        <span class="extra-icon">🛖</span>
+        <div>
+          <div class="extra-name">Cottage</div>
+          <div class="extra-price">₱ 300 per session</div>
+        </div>
+      </div>
+      <div class="extra-item">
+        <span class="extra-icon">🪑</span>
+        <div>
+          <div class="extra-name">Table</div>
+          <div class="extra-price">₱ 200 per session</div>
+        </div>
+      </div>
+      <div class="extra-item">
+        <span class="extra-icon">⛱️</span>
+        <div>
+          <div class="extra-name">Umbrella</div>
+          <div class="extra-price">₱ 150 per session</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CALCULATOR ── -->
+  <div class="calculator-section">
+    <div class="calculator-inner">
+      <span class="section-eyebrow">Trip Planner</span>
+      <h2 style="color:var(--white);">Estimate Your Cost</h2>
+      <div class="section-divider"></div>
+      <div class="calc-grid">
+        <div class="form-group">
+          <label>Session Type</label>
+          <select class="form-input" id="calc-session">
+            <option value="morning">Morning</option>
+            <option value="night">Night</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Add-On</label>
+          <select class="form-input" id="calc-addon">
+            <option value="0">None</option>
+            <option value="300">Cottage (₱300)</option>
+            <option value="200">Table (₱200)</option>
+            <option value="150">Umbrella (₱150)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Number of Adults</label>
+          <input type="number" class="form-input" id="calc-adults" min="0" value="2">
+        </div>
+        <div class="form-group">
+          <label>Number of Kids</label>
+          <input type="number" class="form-input" id="calc-kids" min="0" value="0">
+        </div>
+      </div>
+      <div class="calc-result">
+        <span class="calc-result-label">Estimated Total</span>
+        <span class="calc-result-amount" id="calc-total">₱ 100</span>
+      </div>
+      <a href="reservation.html" class="btn-primary calc-btn" style="display:block; text-align:center;">Book This Visit</a>
+    </div>
+  </div>
+
+  <!-- ── NOTICE ── -->
+  <div class="rates-notice" style="padding-top:2.5rem;">
+    <div class="notice-box">
+      <p>
+        <strong>📌 Reminder:</strong> Pay first before you enter the pool area.
+        Rates may be adjusted during peak seasons, holidays, and special events.
+        For group bookings and events, please visit us on-site for special arrangements.
+      </p>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <div class="nav-logo" style="font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:300; color:var(--white); margin-bottom:0.8rem;">
+        Nice <span style="color:var(--foam); font-style:italic;">Hills</span> Resort
+      </div>
+      <p>A tropical swimming resort open day and night, nestled in the hills of purok San Agustin baranggay calean Tacurong City</p>
+    </div>
+    <div class="footer-links">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="rates.html">Rates</a></li>
+        <li><a href="reservation.html">Reserve</a></li>
+        <li><a href="login.html">Sign In</a></li>
+        <li><a href="register.html">Register</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Visit Us</h4>
+      <p>📍 purok San Agustin baranggay calean Tacurong City</p>
+      <p>🇵🇭 Philippines</p>
+      <p style="margin-top:0.8rem;">🕐 Open Daily</p>
+      <p>Day &amp; Night Sessions</p>
+    </div>
+  </footer>
+  <div class="footer-bottom">© 2025 Nice Hills Resort · All rights reserved</div>
+
+  <script src="nav.js"></script>
+  <script src="auth.js"></script>
+  <script src="rates.js"></script>
+</body>
+</html>

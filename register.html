@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nice Hills Resort — Create Account</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="nav-placeholder"></div>
+
+  <div class="auth-page">
+
+    <!-- Left image panel -->
+    <div class="auth-panel-image">
+      <img src="pool-busy.jpg" alt="Nice Hills Resort">
+      <div class="auth-panel-overlay">
+        <h3 class="auth-promo-title">Join Nice Hills<br><em>Resort</em> Today</h3>
+        <div class="promo-list">
+          <div class="promo-item">
+            <span class="promo-check">✓</span>
+            Book reservations online in advance
+          </div>
+          <div class="promo-item">
+            <span class="promo-check">✓</span>
+            Choose your preferred date and session
+          </div>
+          <div class="promo-item">
+            <span class="promo-check">✓</span>
+            Free account — no hidden charges
+          </div>
+          <div class="promo-item">
+            <span class="promo-check">✓</span>
+            Secure and easy to use
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right form panel -->
+    <div class="auth-panel-form wide">
+      <a href="index.html" class="auth-back">&#8592; Back to Home</a>
+
+      <div class="auth-logo">Nice <span>Hills</span> Resort</div>
+      <p class="auth-subtitle">Member Portal</p>
+
+      <h2 class="auth-form-title">Create Account</h2>
+      <p class="auth-form-desc">It's free and only takes a minute.</p>
+
+      <div id="reg-error" class="alert alert-error" style="display:none;"></div>
+
+      <div class="auth-form">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" class="form-input" id="reg-name" placeholder="Your full name" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" class="form-input" id="reg-email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="password-wrap">
+            <input type="password" class="form-input" id="reg-pass" placeholder="Min. 6 characters" autocomplete="new-password" style="padding-right:2.8rem;" oninput="checkStrength(this.value)">
+            <button class="password-toggle" type="button" onclick="togglePwd('reg-pass', this)" tabindex="-1">👁</button>
+          </div>
+          <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+          <span class="strength-label" id="strength-label"></span>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <div class="password-wrap">
+            <input type="password" class="form-input" id="reg-pass2" placeholder="Repeat your password" autocomplete="new-password" style="padding-right:2.8rem;">
+            <button class="password-toggle" type="button" onclick="togglePwd('reg-pass2', this)" tabindex="-1">👁</button>
+          </div>
+        </div>
+        <button class="auth-btn" onclick="doRegister()">Create My Account</button>
+      </div>
+
+      <div class="auth-switch">
+        Already have an account? <a href="login.html">Sign in here</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="nav.js"></script>
+  <script src="auth.js"></script>
+  <script src="auth-forms.js"></script>
+</body>
+</html>
